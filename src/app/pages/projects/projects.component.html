@@ -1,0 +1,219 @@
+<app-navbar></app-navbar>
+
+<section class="pt-20 pb-16 projects-page">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <!-- Header -->
+    <div class="projects-header">
+      <h1 class="text-4xl lg:text-6xl font-bold mb-6">
+        <span class="text-white">Our</span>
+        <span class="text-gradient">Projects</span>
+      </h1>
+      <p class="text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+        Explore our portfolio of successful projects across various industries. Each project represents our commitment to innovation, quality, and client satisfaction.
+      </p>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="category-filters">
+      <button 
+        *ngFor="let category of categories" 
+        (click)="selectedCategory = category"
+        [class]="selectedCategory === category ? 'active' : 'inactive'">
+        {{ category === 'all' ? 'All Projects' : category }}
+      </button>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="projects-grid">
+      <div *ngFor="let project of filterProjects()" 
+           class="project-card">
+        <!-- Project Image -->
+        <div class="project-image">
+          <img [src]="project.image" [alt]="project.title" 
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          
+          <!-- Badges -->
+          <div class="absolute top-4 left-4 flex gap-2">
+            <span class="project-status" [class]="getStatusColor(project.status)">
+              {{ getStatusText(project.status) }}
+            </span>
+            <span class="project-category">
+              {{ project.category }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Project Content -->
+        <div class="project-content">
+          <!-- Title -->
+          <h3 class="project-title">
+            {{ project.title }}
+          </h3>
+          
+          <!-- Description -->
+          <p class="project-description">
+            {{ project.description }}
+          </p>
+
+          <!-- Project Meta -->
+          <div class="project-meta">
+            <div class="project-date">
+              <span>{{ project.client }}</span>
+            </div>
+            <div class="project-duration">
+              <span>{{ project.duration }}</span>
+            </div>
+          </div>
+
+          <!-- Technologies -->
+          <div class="project-technologies">
+            <span class="tech-tag" 
+                  *ngFor="let tech of project.technologies.slice(0, 3)">
+              {{ tech }}
+            </span>
+            <span class="tech-tag" 
+                  *ngIf="project.technologies.length > 3">
+              +{{ project.technologies.length - 3 }}
+            </span>
+          </div>
+
+          <!-- CTA Button -->
+          <div class="project-cta">
+            <button>
+              <span>View Project</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Statistics -->
+    <div class="stats-section">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6">
+        <span class="text-white">Project</span>
+        <span class="text-gradient">Statistics</span>
+      </h2>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12">
+        Numbers that showcase our commitment to delivering exceptional results.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">250+</div>
+          <div class="stat-label">Completed Projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">180+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Success Rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">8+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technologies Section -->
+    <div class="technologies-section">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6">
+        <span class="text-white">Technologies We</span>
+        <span class="text-gradient">Master</span>
+      </h2>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12">
+        We stay up-to-date with the latest technologies to deliver cutting-edge solutions.
+      </p>
+
+      <div class="tech-grid">
+        <div class="tech-item">
+          <div class="tech-icon">⚛️</div>
+          <div class="tech-name">React</div>
+          <div class="tech-description">Frontend Framework</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🟢</div>
+          <div class="tech-name">Vue.js</div>
+          <div class="tech-description">Progressive Framework</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🔴</div>
+          <div class="tech-name">Angular</div>
+          <div class="tech-description">Platform</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🟢</div>
+          <div class="tech-name">Node.js</div>
+          <div class="tech-description">Runtime Environment</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🐍</div>
+          <div class="tech-name">Python</div>
+          <div class="tech-description">Programming Language</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🔴</div>
+          <div class="tech-name">Laravel</div>
+          <div class="tech-description">PHP Framework</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🍃</div>
+          <div class="tech-name">MongoDB</div>
+          <div class="tech-description">NoSQL Database</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🐘</div>
+          <div class="tech-name">PostgreSQL</div>
+          <div class="tech-description">SQL Database</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">☁️</div>
+          <div class="tech-name">AWS</div>
+          <div class="tech-description">Cloud Platform</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🐳</div>
+          <div class="tech-name">Docker</div>
+          <div class="tech-description">Containerization</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">⚓</div>
+          <div class="tech-name">Kubernetes</div>
+          <div class="tech-description">Orchestration</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-icon">🔥</div>
+          <div class="tech-name">Firebase</div>
+          <div class="tech-description">Backend Platform</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <h2>Ready to Start Your Project?</h2>
+      <p>
+        Let's bring your ideas to life with innovative solutions that drive results.
+      </p>
+      <div class="cta-buttons">
+        <a routerLink="/contact" class="btn-primary">
+          <span>Start Your Project</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </a>
+        <a routerLink="/services" class="btn-secondary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+          </svg>
+          <span>View Services</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

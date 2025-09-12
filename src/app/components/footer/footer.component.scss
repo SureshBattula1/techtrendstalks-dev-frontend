@@ -1,0 +1,93 @@
+// Footer Logo Section - Matching Navbar Styles
+.footer-logo-section {
+  .flex.items-center {
+    position: relative;
+    
+    img {
+      width: 40px !important;
+      height: 40px !important;
+      border-radius: 8px !important;
+      transition: transform 0.3s ease !important;
+      position: relative;
+      z-index: 2;
+      
+      &:hover {
+        transform: scale(1.05) !important;
+        animation: glow 2s ease-in-out infinite;
+      }
+    }
+    
+    .logo-text-container {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+    }
+    
+    .logo-text-container span:first-child {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      background-clip: text !important;
+      font-weight: 800 !important;
+      font-size: 1.4rem !important;
+      letter-spacing: -0.02em !important;
+      transition: all 0.3s ease !important;
+      line-height: 1.2 !important;
+      
+      &:hover {
+        transform: translateY(-1px) !important;
+      }
+    }
+    
+    .logo-tagline {
+      color: #00d4ff !important;
+      font-weight: 300 !important;
+      font-size: 0.75rem !important;
+      letter-spacing: 0.02em !important;
+      line-height: 1.2 !important;
+      margin-top: -2px !important;
+      transition: all 0.3s ease !important;
+      display: block !important;
+      text-align: left !important;
+    }
+  }
+}
+
+// Hover effects for the entire logo section
+.footer-logo-section .flex.items-center:hover {
+  img {
+    transform: scale(1.05) !important;
+    animation: glow 2s ease-in-out infinite;
+  }
+  
+  .logo-text-container span:first-child {
+    transform: translateY(-1px) !important;
+  }
+  
+  .logo-tagline {
+    transform: translateY(-1px) !important;
+  }
+}
+
+// Additional specific selectors for footer tagline
+.footer-logo-section .logo-text-container .logo-tagline {
+  color: #00d4ff !important;
+  font-weight: 300 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.2 !important;
+  margin-top: -2px !important;
+  transition: all 0.3s ease !important;
+  display: block !important;
+  text-align: left !important;
+}
+
+// Glow animation for footer
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+  }
+}

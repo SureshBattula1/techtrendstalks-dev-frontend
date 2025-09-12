@@ -1,0 +1,16 @@
+// App Component Styles
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+// Ensure proper spacing for fixed navbar
+main {
+  padding-top: 80px;
+}
+
+@media (max-width: 768px) {
+  main {
+    padding-top: 70px;
+  }
+}

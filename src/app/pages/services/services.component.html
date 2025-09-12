@@ -1,0 +1,201 @@
+<app-navbar></app-navbar>
+
+<section class="pt-20 pb-16 services-page">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <!-- Header -->
+    <div class="services-header">
+      <h1 class="text-4xl lg:text-6xl font-bold mb-6">
+        <span class="">Our</span>
+        <span class="text-gradient">Services</span>
+      </h1>
+      <p class="text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+        Comprehensive digital solutions designed to help your business thrive in the modern world. From web development to digital marketing, we've got you covered.
+      </p>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="category-filters">
+      <button 
+        *ngFor="let category of categories" 
+        (click)="selectedCategory = category"
+        [class]="selectedCategory === category ? 'active' : 'inactive'">
+        {{ category === 'all' ? 'All Services' : category }}
+      </button>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="services-grid">
+      <div *ngFor="let service of filterServices()" 
+           class="service-card">
+        <!-- Service Icon -->
+        <div class="text-center mb-6">
+          <div class="text-6xl mb-4">{{ service.icon }}</div>
+          <h3 class="text-2xl font-bold text-gray-900 group-hover:text-gradient transition-all duration-300 mb-2">
+            {{ service.title }}
+          </h3>
+          <p class="text-gray-600 leading-relaxed">
+            {{ service.description }}
+          </p>
+        </div>
+
+        <!-- Features -->
+        <div class="space-y-3 mb-6">
+          <div *ngFor="let feature of service.features" class="flex items-center space-x-3">
+            <div class="w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full"></div>
+            <span class="text-gray-300 text-sm">{{ feature }}</span>
+          </div>
+        </div>
+
+        <!-- Price and Rating -->
+        <div class="flex items-center justify-between mb-6">
+          <div class="text-2xl font-bold text-gradient">{{ service.price }}</div>
+          <div class="flex items-center space-x-1">
+            <div *ngFor="let star of [1,2,3,4,5]" class="text-yellow-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div class="w-full bg-gradient-to-r from-blue-500 to-purple-600  font-semibold py-3 px-4 rounded-lg flex items-center justify-center space-x-2 hover:from-blue-600 hover:to-purple-700 transition-all duration-300">
+            <span>Get Quote</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Process Section -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6">
+        <span class="">Our</span>
+        <span class="text-gradient">Process</span>
+      </h2>
+      <p class="text-lg text-gray-300 max-w-3xl mx-auto mb-12">
+        We follow a proven methodology to ensure your project is delivered on time, within budget, and exceeds your expectations.
+      </p>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center group">
+          <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold  group-hover:scale-110 transition-transform duration-300">
+            1
+          </div>
+          <h3 class="text-xl font-bold  mb-2">Consultation & Planning</h3>
+          <p class="text-gray-400">We start with understanding your goals and requirements to create a tailored solution.</p>
+        </div>
+        <div class="text-center group">
+          <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold  group-hover:scale-110 transition-transform duration-300">
+            2
+          </div>
+          <h3 class="text-xl font-bold  mb-2">Design & Prototyping</h3>
+          <p class="text-gray-400">Creating wireframes, mockups, and prototypes to visualize your project before development.</p>
+        </div>
+        <div class="text-center group">
+          <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold  group-hover:scale-110 transition-transform duration-300">
+            3
+          </div>
+          <h3 class="text-xl font-bold  mb-2">Development & Testing</h3>
+          <p class="text-gray-400">Building your solution with clean, scalable code and rigorous testing processes.</p>
+        </div>
+        <div class="text-center group">
+          <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold  group-hover:scale-110 transition-transform duration-300">
+            4
+          </div>
+          <h3 class="text-xl font-bold  mb-2">Launch & Support</h3>
+          <p class="text-gray-400">Deploying your project and providing ongoing support and maintenance services.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6">
+        <span class="">Why Choose</span>
+        <span class="text-gradient">Tech Trends Talks?</span>
+      </h2>
+      <p class="text-lg text-gray-300 max-w-3xl mx-auto mb-12">
+        We combine technical expertise with creative innovation to deliver solutions that not only meet your requirements but also provide long-term value for your business.
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <div class="text-center group">
+          <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-8 h-8 " fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold  mb-2">Proven Excellence</h3>
+          <p class="text-gray-400">250+ successful projects with 98% client satisfaction rate.</p>
+        </div>
+        <div class="text-center group">
+          <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-8 h-8 " fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold  mb-2">On-Time Delivery</h3>
+          <p class="text-gray-400">We respect deadlines and deliver projects on schedule.</p>
+        </div>
+        <div class="text-center group">
+          <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-8 h-8 " fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold  mb-2">Quality Assurance</h3>
+          <p class="text-gray-400">Rigorous testing and quality control processes.</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center group">
+          <div class="text-3xl lg:text-4xl font-bold text-gradient mb-2 group-hover:scale-110 transition-transform duration-300">250+</div>
+          <div class="text-sm text-gray-400">Projects Completed</div>
+        </div>
+        <div class="text-center group">
+          <div class="text-3xl lg:text-4xl font-bold text-gradient mb-2 group-hover:scale-110 transition-transform duration-300">98%</div>
+          <div class="text-sm text-gray-400">Client Satisfaction</div>
+        </div>
+        <div class="text-center group">
+          <div class="text-3xl lg:text-4xl font-bold text-gradient mb-2 group-hover:scale-110 transition-transform duration-300">24/7</div>
+          <div class="text-sm text-gray-400">Support Available</div>
+        </div>
+        <div class="text-center group">
+          <div class="text-3xl lg:text-4xl font-bold text-gradient mb-2 group-hover:scale-110 transition-transform duration-300">8+</div>
+          <div class="text-sm text-gray-400">Years Experience</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center">
+      <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-12">
+        <h2 class="text-3xl lg:text-5xl font-bold  mb-6">Ready to Get Started?</h2>
+        <p class="text-lg text-blue-100 max-w-2xl mx-auto mb-8">
+          Let's discuss your project requirements and create a solution that drives your business forward.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a routerLink="/contact" class="btn-primary flex items-center justify-center space-x-2 group">
+            <span>Start Your Project</span>
+            <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </a>
+          <a routerLink="/projects" class="btn-secondary flex items-center justify-center space-x-2 group">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+            </svg>
+            <span>View Portfolio</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

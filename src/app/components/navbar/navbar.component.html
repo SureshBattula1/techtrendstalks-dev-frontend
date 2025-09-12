@@ -1,0 +1,210 @@
+<nav class="navbar" [class.navbar-scrolled]="isScrolled" [class.navbar-hidden]="isNavbarHidden">
+  <div class="navbar-container">
+    <!-- Logo -->
+    <div class="navbar-logo">
+      <a routerLink="/" class="logo-link" aria-label="Tech Trends Talks Home">
+        <div class="logo-wrapper">
+          <img src="assets/images/ttt_logo.png" alt="Tech Trends Talks" class="logo-image" loading="lazy">
+          <div class="logo-glow"></div>
+        </div>
+        <div class="logo-text-container">
+          <span class="logo-text">Tech Trends Talks</span>
+          <span class="logo-tagline">Innovation. Excellence. Growth.</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <div class="desktop-menu" role="navigation" aria-label="Main navigation">
+      <a routerLink="/" 
+         class="nav-link"
+         [class.nav-link-active]="isActiveRoute('/')"
+         [attr.aria-current]="isActiveRoute('/') ? 'page' : null">
+        <span class="nav-text">Home</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <a routerLink="/about" 
+         class="nav-link"
+         [class.nav-link-active]="isActiveRoute('/about')"
+         [attr.aria-current]="isActiveRoute('/about') ? 'page' : null">
+        <span class="nav-text">About</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <a routerLink="/services" 
+         class="nav-link"
+         [class.nav-link-active]="isActiveRoute('/services')"
+         [attr.aria-current]="isActiveRoute('/services') ? 'page' : null">
+        <span class="nav-text">Services</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <a routerLink="/projects" 
+         class="nav-link"
+         [class.nav-link-active]="isActiveRoute('/projects')"
+         [attr.aria-current]="isActiveRoute('/projects') ? 'page' : null">
+        <span class="nav-text">Projects</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <a routerLink="/talks" 
+         class="nav-link"
+         [class.nav-link-active]="isActiveRoute('/talks')"
+         [attr.aria-current]="isActiveRoute('/talks') ? 'page' : null">
+        <span class="nav-text">Talks</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <!-- <a routerLink="/speakers" 
+         class="nav-link"
+         [class.nav-link-active]="isActiveRoute('/speakers')"
+         [attr.aria-current]="isActiveRoute('/speakers') ? 'page' : null">
+        <span class="nav-text">Speakers</span>
+        <div class="nav-indicator"></div>
+      </a> -->
+      <a routerLink="/blog" 
+         class="nav-link"
+         [class.nav-link-active]="isActiveRoute('/blog')"
+         [attr.aria-current]="isActiveRoute('/blog') ? 'page' : null">
+        <span class="nav-text">Blog</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <a routerLink="/contact" 
+         class="nav-link"
+         [class.nav-link-active]="isActiveRoute('/contact')"
+         [attr.aria-current]="isActiveRoute('/contact') ? 'page' : null">
+        <span class="nav-text">Contact</span>
+        <div class="nav-indicator"></div>
+      </a>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="navbar-actions">
+      <!-- Mobile Menu Button -->
+      <button class="mobile-menu-btn" 
+              [class.mobile-menu-btn-active]="isMenuOpen"
+              (click)="toggleMenu()"
+              [attr.aria-label]="isMenuOpen ? 'Close mobile menu' : 'Open mobile menu'"
+              [attr.aria-expanded]="isMenuOpen"
+              [attr.aria-controls]="'mobile-menu'">
+        <div class="hamburger-container">
+          <div class="hamburger-line" [class.line-1]="true"></div>
+          <div class="hamburger-line" [class.line-2]="true"></div>
+          <div class="hamburger-line" [class.line-3]="true"></div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" 
+       [class.mobile-overlay-active]="isMenuOpen"
+       (click)="closeMenu()"
+       role="presentation"
+       aria-hidden="true"></div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" 
+       [class.mobile-menu-active]="isMenuOpen"
+       id="mobile-menu"
+       role="navigation"
+       aria-label="Mobile navigation">
+    <!-- Mobile Menu Header -->
+    <div class="mobile-menu-header">
+      <div class="mobile-logo">
+        <img src="assets/images/ttt_logo.png" alt="Tech Trends Talks" class="mobile-logo-image" loading="lazy">
+        <div class="mobile-logo-text-container">
+          <span class="mobile-logo-text">Tech Trends Talks</span>
+          <span class="mobile-logo-tagline">Innovation. Excellence. Growth.</span>
+        </div>
+      </div>
+      <button class="mobile-close-btn" 
+              (click)="closeMenu()"
+              aria-label="Close mobile menu">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Links -->
+    <div class="mobile-nav-links">
+      <a routerLink="/" 
+         class="mobile-nav-link" 
+         [class.mobile-nav-link-active]="isActiveRoute('/')"
+         (click)="closeMenu()"
+         [attr.aria-current]="isActiveRoute('/') ? 'page' : null">
+        <span class="mobile-nav-text">Home</span>
+        <div class="mobile-nav-indicator"></div>
+      </a>
+      <a routerLink="/about" 
+         class="mobile-nav-link" 
+         [class.mobile-nav-link-active]="isActiveRoute('/about')"
+         (click)="closeMenu()"
+         [attr.aria-current]="isActiveRoute('/about') ? 'page' : null">
+        <span class="mobile-nav-text">About</span>
+        <div class="mobile-nav-indicator"></div>
+      </a>
+      <a routerLink="/services" 
+         class="mobile-nav-link" 
+         [class.mobile-nav-link-active]="isActiveRoute('/services')"
+         (click)="closeMenu()"
+         [attr.aria-current]="isActiveRoute('/services') ? 'page' : null">
+        <span class="mobile-nav-text">Services</span>
+        <div class="mobile-nav-indicator"></div>
+      </a>
+      <a routerLink="/projects" 
+         class="mobile-nav-link" 
+         [class.mobile-nav-link-active]="isActiveRoute('/projects')"
+         (click)="closeMenu()"
+         [attr.aria-current]="isActiveRoute('/projects') ? 'page' : null">
+        <span class="mobile-nav-text">Projects</span>
+        <div class="mobile-nav-indicator"></div>
+      </a>
+      <a routerLink="/talks" 
+         class="mobile-nav-link" 
+         [class.mobile-nav-link-active]="isActiveRoute('/talks')"
+         (click)="closeMenu()"
+         [attr.aria-current]="isActiveRoute('/talks') ? 'page' : null">
+        <span class="mobile-nav-text">Talks</span>
+        <div class="mobile-nav-indicator"></div>
+      </a>
+      <!-- <a routerLink="/speakers" 
+         class="mobile-nav-link" 
+         [class.mobile-nav-link-active]="isActiveRoute('/speakers')"
+         (click)="closeMenu()"
+         [attr.aria-current]="isActiveRoute('/speakers') ? 'page' : null">
+        <span class="mobile-nav-text">Speakers</span>
+        <div class="mobile-nav-indicator"></div>
+      </a> -->
+      <a routerLink="/blog" 
+         class="mobile-nav-link" 
+         [class.mobile-nav-link-active]="isActiveRoute('/blog')"
+         (click)="closeMenu()"
+         [attr.aria-current]="isActiveRoute('/blog') ? 'page' : null">
+        <span class="mobile-nav-text">Blog</span>
+        <div class="mobile-nav-indicator"></div>
+      </a>
+      <a routerLink="/contact" 
+         class="mobile-nav-link" 
+         [class.mobile-nav-link-active]="isActiveRoute('/contact')"
+         (click)="closeMenu()"
+         [attr.aria-current]="isActiveRoute('/contact') ? 'page' : null">
+        <span class="mobile-nav-text">Contact</span>
+        <div class="mobile-nav-indicator"></div>
+      </a>
+    </div>
+
+    <!-- Mobile Menu Footer -->
+    <div class="mobile-menu-footer">
+      <a routerLink="/contact" 
+         class="mobile-cta-button" 
+         (click)="closeMenu()"
+         aria-label="Get started with our services">
+        <span class="mobile-cta-text">Get Started</span>
+        <div class="mobile-cta-glow"></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Loading Spinner (for future use) -->
+  <div class="loading-spinner" *ngIf="isLoading" role="status" aria-label="Loading">
+    <div class="spinner-ring"></div>
+  </div>
+</nav>
